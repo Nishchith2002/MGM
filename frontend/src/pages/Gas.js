@@ -1,8 +1,3 @@
-
-
-
-
-
 import React, { useEffect, useMemo, useState, useRef, useLayoutEffect } from "react";
 import "../pages/UtilityLayout.css";
 import ChartDataLabels from "chartjs-plugin-datalabels";

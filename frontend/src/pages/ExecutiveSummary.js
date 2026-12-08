@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect } from 'react';
 import Papa from 'papaparse';
 import {
@@ -312,24 +311,6 @@ const [costValue, setCostValue] = useState({
 
 const [costMonthCompare, setCostMonthCompare] = useState(null);
 const [costCsvData, setCostCsvData] = useState([]);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   // Load CSV data only once
   useEffect(() => {

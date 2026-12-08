@@ -26,6 +26,7 @@ import SensorMonitoring from './pages/SensorMonitoring';
 import MGMScene from './pages/MGMScene';
 import MFMCustomer from "./pages/MFMCustomer"
 import IAQ from './pages/iaq';
+import DelphiAssistant from './pages/DelphiAssistant';
 
 const App = () => {
   return (
@@ -65,6 +66,7 @@ const App = () => {
             <Route path="/admin/csv-manager" element={<AdminCSVManager />} />   
              <Route path="/MFMCustomer" element={<MFMCustomer />} /> 
              <Route path="/iaq" element={<IAQ />} /> 
+             <Route path="/delphi" element={<DelphiAssistant />} />
           </Route>
         </Route>
       </Routes>

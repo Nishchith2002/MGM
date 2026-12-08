@@ -7,23 +7,34 @@ import React, { useState } from "react";
 export default function CsvBox({ label, fileName }) {
   const [text, setText] = useState("");
 
-  const handleUpload = async () => {
-    await fetch("http://localhost:5002/api/upload", {
+ const API_BASE = process.env.REACT_APP_BE_URL || "";
+
+const handleUpload = async () => {
+  const response = await fetch(
+    `${API_BASE}/api/file/upload/${encodeURIComponent(fileName)}`,
+    {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fileName, content: text }),
-    });
+      credentials: "include",
+      body: JSON.stringify({ content: text }),
+    }
+  );
 
-    alert(`${fileName} updated`);
+  if (!response.ok) {
+    alert(`Upload failed: ${response.status}`);
+    return;
+  }
 
-    // ✅ Notify Utility.js to reload charts
-    const event = new CustomEvent("csvUpdated", { detail: { fileName } });
-    window.dispatchEvent(event);
-  };
+  alert(`${fileName} updated`);
 
-  const handleDownload = () => {
-    window.location.href = `http://localhost:5002/api/download/${fileName}`;
-  };
+  const event = new CustomEvent("csvUpdated", { detail: { fileName } });
+  window.dispatchEvent(event);
+};
+
+const handleDownload = () => {
+  window.location.href =
+    `${API_BASE}/api/file/${encodeURIComponent(fileName)}`;
+};
 
   return (
     <div style={{ display: "flex", marginBottom: "10px" }}>

@@ -21,6 +21,7 @@ import Alarm from '../../assets/alarm1.png';
 import SunPath from '../../assets/solar2_white.png';
 import Customer from "../../assets/customerReview1.png"
 import IndoorAirQuality from '../../assets/indoor-air-quality.png';
+import DelphiAssistantIcon from '../../assets/chatbot.svg';
 
 import { getSidebarItemsForUser } from '../../config/userRoles';
 
@@ -63,6 +64,7 @@ const Sidebar = () => {
     { icon: WineCellur, alt: "WineCellur", path: "/WineCellur" },
     { icon: Customer, alt: "customer", path: "/MFMCustomer" },
      { icon: IndoorAirQuality, alt: "IndoorAirQuality", path: "/iaq" },
+     { icon: DelphiAssistantIcon, alt: "Delphi Assistant", path: "/delphi" },
     { icon: Skyspark, alt: "Skyspark", path: "/Skyspark" },
   ];
 
@@ -91,7 +93,7 @@ const Sidebar = () => {
         zIndex: 1200,
       }}
     >
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {menuItems.map((item, index) => (
           <Box key={index} sx={{ position: "relative", width: "100%", textAlign: "center" }}>
             <Tooltip title={item.alt} placement="right" arrow>

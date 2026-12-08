@@ -1,7 +1,3 @@
-
-
-
-
 // src/config/userRoles.js
 // This file defines user roles, assigned sites, allowed pages, and permissions
 
@@ -22,7 +18,8 @@ export const USER_ROLES = {
       '/Skyspark',
       '/mgm',
       '/MFMCustomer',  // ✨ ADDED
-      '/iaq'
+      '/iaq',
+      '/delphi'
     ],
     lockSite: true,
     role: 'FULL_ACCESS_COTAI',
@@ -44,7 +41,8 @@ export const USER_ROLES = {
       '/Skyspark',
       '/mgm',
       '/MFMCustomer',  // ✨ ADDED
-      '/iaq'
+      '/iaq',
+      '/delphi'
     ],
     lockSite: true,
     role: 'FULL_ACCESS_MACAU',
@@ -56,7 +54,8 @@ export const USER_ROLES = {
     allowedPages: [
       '/HeatMap/cotai',
       '/MFMCustomer',  // ✨ ADDED - WAS MISSING
-      '/iaq'
+      '/iaq',
+      '/delphi'
     ],
     lockSite: true,
     role: 'HEATMAP_ONLY_COTAI',
@@ -96,7 +95,8 @@ export const DEFAULT_ROLE = {
     '/admin/csv-manager',
     '/mgm',
     '/MFMCustomer',  // ✨ CORRECT CASE
-    '/iaq'
+    '/iaq',
+    '/delphi'
   ],
   lockSite: false,
   role: 'DEFAULT',
@@ -138,6 +138,7 @@ export const getSidebarItemsForUser = (username) => {
     { icon: 'Skyspark', alt: 'Skyspark', path: '/Skyspark' },
      { icon: 'Customer', alt: "customer", path: "/MFMCustomer" },
      { icon: 'IndoorAirQuality', alt: "IndoorAirQuality", path: "/iaq" },
+     { icon: 'DelphiAssistant', alt: "Delphi Assistant", path: "/delphi" },
 
   ];
 

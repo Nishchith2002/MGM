@@ -81,6 +81,7 @@ const Header = () => {
     '/mgm': 'Sun Path',
     '/MFMCustomer' : 'MGM Customer Comfort',
     "/iaq":'INDOOR AIR QUALITY',
+    '/delphi': 'NVision Delphi Assistant',
    
   };
 

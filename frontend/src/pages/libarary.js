@@ -1,7 +1,3 @@
-
-
-
-
 import React, { useState } from "react";
 import { FileText } from "lucide-react";
 
@@ -106,6 +102,20 @@ const Library = () => {
       "MGM_Monthly REM Report_Oct2025.pdf",
       "MGM_Monthly REM Report_Nov2025.pdf",
       "MGM_Monthly REM Report_Dec2025.pdf",
+    ],
+     2026: [
+          "MGM_Monthly REM Report_Jan2023.pdf",
+      "MGM_Monthly REM Report_Feb26.pdf",
+      "MGM_Monthly REM Report_Mar26.pdf",
+      "MGM_Monthly REM Report_Apr26.pdf",
+      "MGM_Monthly REM Report_May26.pdf",
+      "MGM_Monthly REM Report_Jun26.pdf",
+      "MGM_Monthly REM Report_Jul26.pdf",
+      "MGM_Monthly REM Report_Aug26.pdf",
+      "MGM_Monthly REM Report_Sep26.pdf",
+      "MGM_Monthly REM Report_Oct26.pdf",
+      "MGM_Monthly REM Report_Nov26.pdf",
+      "MGM_Monthly REM Report_Dec26.pdf",
     ],
   };
 

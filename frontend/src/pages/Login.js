@@ -1,9 +1,7 @@
-
-
 import React, { useState } from "react";
 import axios from "axios";
 import Background from "../components/Background";
-import bgImage from "../assets/HSBC_Img.JPEG";
+import bgImage from "../assets/MgmCotaiLoginPage.jpg";
 import { Form, Button, Alert, Card } from "react-bootstrap";
 import Swal from "sweetalert2";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -64,25 +62,36 @@ const Login = () => {
   };
 
   return (
-    <div style={{ display: "flex", height: "100vh" }}>
+   <div
+ style={{
+  display: "flex",
+  height: "100vh",
+  backgroundColor: "#061b2e",
+  backgroundImage: `url(${bgImage})`,
+  backgroundSize: "100% 100%",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "calc(50% + 0px) center",
+}}
+>
+      
       <div
         style={{
           backgroundColor: "rgba(0, 0, 0, 0.7)",
           color: "#fff",
-          flex: 1,
+         flex: "0 0 25%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
           padding: "20px",
-          width: "900px",
+          width: "25%",
         }}
       >
         <div
           style={{
             position: "absolute",
             top: "25%",
-            left: "14%",
+            left: "10%",
             transform: "translate(-50%, -50%)",
             textAlign: "center",
           }}
@@ -109,8 +118,8 @@ const Login = () => {
         <div
           style={{
             position: "absolute",
-            top: "60%",
-            left: "15%",
+            top: "50%",
+            left: "11%",
             transform: "translate(-50%, -50%)",
             width: "100%",
             maxWidth: "400px",

@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import React, { useState, useEffect, useMemo } from "react";
 import { Button, Row, Col, Form, Table } from "react-bootstrap";
 import { Line } from "react-chartjs-2";
