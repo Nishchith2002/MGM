@@ -1,44 +1,50 @@
-
-const puppeteer = require("puppeteer");
+const { AuthClientContext } = require("./scramAuth");
 require("dotenv").config();
 
+function getSkySparkSysUrl() {
+  const skyHost = process.env.SKY_HOST;
+
+  if (!skyHost) {
+    throw new Error("SKY_HOST is missing in the .env file.");
+  }
+
+  const host = skyHost.replace(/\/+$/, "");
+
+ return /\/api$/i.test(host)
+  ? `${host}/sys`
+  : `${host}/api/sys`;
+}
+
 async function loginToSkySpark(username, password) {
-  const SKY_HOST=process.env.SKY_HOST
+  if (!username || !password) {
+    throw new Error("Username and password are required.");
+  }
 
+  const client = new AuthClientContext(
+    getSkySparkSysUrl(),
+    username,
+    password,
+    true
+  );
 
-  const browser = await puppeteer.launch({
-    headless: false,
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-blink-features=AutomationControlled',
-      '--window-size=1200,800'
-    ]
+  return new Promise((resolve, reject) => {
+    client.login(
+      (headers) => {
+        const authorization =
+          headers.Authorization || headers.authorization;
+
+        if (!authorization) {
+          reject(new Error("SkySpark authorization token was not returned."));
+          return;
+        }
+
+        resolve({ authorization });
+      },
+      (error) => {
+        reject(new Error(`SkySpark authentication failed: ${error}`));
+      }
+    );
   });
-
-  const page = await browser.newPage();
-
-  await page.goto(`${SKY_HOST}/user/login`, {
-    timeout: 120000,
-    waitUntil: "domcontentloaded"
-  });
-
-  await page.waitForSelector('input[name="username"]', { visible: true });
-  await page.type('input[name="username"]', username);
-  await page.type('input[name="password"]', password);
-
-  await Promise.all([
-    page.click('input[type="submit"], button[type="submit"]'),
-    page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 120000 })
-  ]);
-
-  const cookies = await page.cookies();
-  const cookie = cookies.find(c => c.name.includes("skyarc-auth"));
-
-  await browser.close();
-
-  if (!cookie) throw new Error("SkySpark login failed: Cookie missing");
-  return cookie;
 }
 
 module.exports = { loginToSkySpark };
